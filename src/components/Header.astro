@@ -1,0 +1,197 @@
+<header class="portfolio-header" id="portfolio-header">
+  <div class="site-width header-inner">
+    <a href="#home" aria-label="amsryq home" class="monogram"><span>a</span><span>.</span></a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#projects">Work</a>
+      <a href="#education">Education</a>
+      <a href="#socials">Socials</a>
+      <a href="/blog">Blog
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3.5 12.5 12 4M4.5 4H12v7.5"/>
+        </svg>
+      </a>
+    </nav>
+    <a class="contact-link" href="#contact" aria-label="Get in touch">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="17" height="17" aria-hidden="true">
+        <rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 6.5L21 6"/>
+      </svg>
+      <span>Get in touch</span>
+    </a>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById("portfolio-header")!;
+  const links = header.querySelectorAll<HTMLAnchorElement>("nav a[href^='#']");
+  const sections = Array.from(links, link => document.querySelector(link.hash)!);
+  const heading = document.querySelector<HTMLElement>("#name")!;
+  const tagline = document.querySelector<HTMLElement>(".intro p")!;
+  const logo = header.querySelector<HTMLElement>(".monogram")!;
+  const middle = heading.querySelector<HTMLElement>(".middle")!;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const clamp = (value: number) => Math.max(0, Math.min(value, 1));
+  const ease = (t: number) => t * t * (3 - 2 * t);
+
+  function updateWordmark() {
+    // Measure the stationary heading, never the transformed letters inside it.
+    const hero = heading.getBoundingClientRect();
+    const startY = hero.top + window.scrollY;
+    const progress = clamp(window.scrollY / (startY + hero.height * .6));
+    const moving = !reducedMotion.matches && progress > 0 && progress < 1;
+    const docked = !reducedMotion.matches && progress === 1;
+
+    header.classList.toggle("in-hero", !docked && !reducedMotion.matches);
+    heading.classList.toggle("moving", moving);
+    heading.classList.toggle("docked", docked);
+    tagline.style.opacity = reducedMotion.matches ? "" : String(clamp((1 - progress) * 3));
+    if (!moving) {
+      for (const property of ["--travel", "--collapse", "--fold", "--dot-x", "--decoration"]) {
+        heading.style.removeProperty(property);
+      }
+      return;
+    }
+
+    const target = logo.getBoundingClientRect();
+    const travel = ease(progress);
+    const x = (target.left - hero.left) * ease(clamp(progress * 1.16));
+    const y = window.scrollY + (target.top - startY) * progress;
+    const scale = 1 + (parseFloat(getComputedStyle(logo).fontSize) / hero.height - 1) * travel;
+    const collapse = clamp(progress * 1.55);
+    const fold = ease(clamp((progress - .18) / .52));
+
+    heading.style.setProperty("--travel", `translate(${x}px, ${y}px) scale(${scale})`);
+    heading.style.setProperty("--collapse", String(collapse));
+    heading.style.setProperty("--fold", String(1 - fold));
+    heading.style.setProperty("--dot-x", `${-middle.offsetWidth * fold}px`);
+    heading.style.setProperty("--decoration", String(clamp(1 - progress * 5)));
+  }
+
+  function updateHeader() {
+    header.classList.toggle("scrolled", window.scrollY > 12);
+    updateWordmark();
+    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    const current = atEnd ? sections.length - 1 :
+      sections.findLastIndex(section => section.getBoundingClientRect().top <= window.innerHeight * 0.3);
+    links.forEach((link, i) => {
+      if (current === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  window.addEventListener("scroll", updateHeader, { passive: true });
+  window.addEventListener("resize", updateHeader);
+  reducedMotion.addEventListener("change", updateHeader);
+  document.fonts.ready.then(updateHeader);
+  updateHeader();
+</script>
+
+<style lang="scss">
+  .portfolio-header {
+    position: fixed;
+    z-index: 20;
+    inset: 0 0 auto;
+
+    &.in-hero .monogram { visibility: hidden; }
+
+    &.scrolled:not(.in-hero) {
+      transition: background 200ms, box-shadow 200ms;
+      background: var(--header-bg);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 1px var(--line);
+    }
+  }
+
+  .header-inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    height: 88px;
+    transition: height 200ms;
+
+    .scrolled & { height: 68px; }
+  }
+
+  .monogram {
+    display: flex;
+    justify-self: start;
+    font-size: 44px;
+    line-height: 1;
+    padding-bottom: .15em;
+    letter-spacing: -.022em;
+    font-weight: 850;
+
+    span:last-child { color: var(--accent); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .monogram:is(:hover, :focus-visible) {
+      span:first-child { animation: hop 480ms ease-out; }
+      span:last-child { animation: bounce 550ms 80ms ease-out; }
+    }
+  }
+
+  @keyframes hop {
+    35% { transform: translateY(-.13em) rotate(-12deg); }
+    65% { transform: translateY(.025em) rotate(5deg); }
+  }
+
+  @keyframes bounce {
+    35% { transform: translateY(-.33em) scale(1.2); }
+    60% { transform: translateY(0); }
+    80% { transform: translateY(-.09em); }
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(20px, 3vw, 42px);
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 15px;
+      font-weight: 580;
+      min-height: 44px;
+
+      &:hover, &[aria-current] {
+        text-decoration: underline 2px var(--accent);
+        text-underline-offset: 6px;
+      }
+    }
+  }
+
+  .contact-link {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 30px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 11px 20px;
+    transition: background 180ms;
+    &:hover { background: var(--accent-deep); }
+  }
+
+  @media (max-width: 720px) {
+    .header-inner, .scrolled .header-inner {
+      height: 66px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .monogram { font-size: 34px; }
+    nav { gap: clamp(8px, 2.6vw, 24px); }
+    nav a { font-size: clamp(12px, 3.4vw, 14px); }
+    nav svg, .contact-link span { display: none; }
+    .contact-link { padding: 10px; }
+  }
+
+  @media (max-width: 350px) {
+    .header-inner { width: calc(100% - 16px); }
+  }
+</style>

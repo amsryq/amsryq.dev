@@ -7,6 +7,7 @@
 }
 
 html {
+  scroll-padding-top: 68px;
   scroll-behavior: smooth;
   background: var(--paper);
   overflow-x: hidden;
@@ -40,6 +41,11 @@ a {
   text-decoration: none;
 }
 
+:focus-visible {
+  outline: 3px solid var(--accent-deep);
+  outline-offset: 4px;
+}
+
 img,
 svg {
   display: block;
@@ -50,15 +56,15 @@ img {
 }
 
 .site-width {
-  width: min(1180px, calc(100% - 48px));
+  width: min(1120px, calc(100% - 96px));
   margin: 0 auto;
 
   @include respond-to("md") {
-    width: min(100% - 32px, 620px);
+    width: calc(100% - 48px);
   }
 
   @include respond-to("sm") {
-    width: calc(100% - 24px);
+    width: calc(100% - 36px);
   }
 }
 
