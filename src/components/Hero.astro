@@ -46,6 +46,25 @@ import { profile } from "../data/profile";
   </a>
 </section>
 
+<script>
+  const heading = document.querySelector<HTMLHeadingElement>(".hero h1");
+  const motion = window.matchMedia("(prefers-reduced-motion: no-preference) and (hover: hover)");
+
+  heading?.addEventListener("mouseenter", () => {
+    if (motion.matches && !heading.classList.contains("moving")) {
+      heading.classList.add("waving");
+    }
+  });
+
+  heading?.addEventListener("animationend", (event) => {
+    if (event.animationName === "wave" && event.target === heading.querySelector(".dot")) {
+      heading.classList.remove("waving");
+    }
+  });
+
+  motion.addEventListener("change", () => heading?.classList.remove("waving"));
+</script>
+
 <style lang="scss">
   .hero {
     isolation: isolate;
@@ -105,7 +124,7 @@ import { profile } from "../data/profile";
   }
 
   @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-    h1:not(.moving):hover .wordmark :is(.initial, .middle > span, .dot) {
+    h1.waving .wordmark :is(.initial, .middle > span, .dot) {
       animation: wave 470ms ease-out calc(var(--i) * 48ms);
     }
   }
