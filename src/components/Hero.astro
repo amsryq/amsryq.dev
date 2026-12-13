@@ -1,6 +1,8 @@
 ---
 import SocialIcon from "./SocialIcon.astro";
 import { profile } from "../data/profile";
+
+const flightPath = "M6 119C50 62 143 91 130 49C119 16 53 76 124 86C165 92 199 59 218 36";
 ---
 
 <section id="home" class="hero" aria-labelledby="name">
@@ -18,8 +20,8 @@ import { profile } from "../data/profile";
         </span>
         <span class="dot"><span>.</span></span>
       </span>
-      <svg class="flight" viewBox="0 0 260 135" fill="none" aria-hidden="true">
-        <path id="trail" d="M6 119C50 62 143 91 130 49C119 16 53 76 124 86C165 92 199 59 218 36"
+      <svg class="flight" viewBox="0 0 260 135" fill="none" aria-hidden="true" style={`--flight-path: path('${flightPath}')`}>
+        <path id="trail" d={flightPath}
           stroke="currentColor" stroke-width="2.7" stroke-dasharray="6 8" stroke-linecap="round"/>
         <g class="plane">
           <g transform="rotate(15)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round">
@@ -158,7 +160,10 @@ import { profile } from "../data/profile";
   }
 
   .plane {
-    offset-path: url(#trail);
+    // Keep motion in the trail's SVG coordinates at every responsive size.
+    transform-box: view-box;
+    offset-path: var(--flight-path);
+    offset-position: 0 0;
     offset-distance: 100%;
     offset-anchor: 0 0;
   }
