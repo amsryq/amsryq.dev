@@ -2,15 +2,55 @@
 import "../styles/tailwind.css";
 import "../styles/global.scss";
 
+import { profile } from "../data/profile";
+
 interface Props {
-  title?: string;
-  description?: string;
+  title: string;
+  description: string;
+  noindex?: boolean;
+  article?: { title: string; date: Date };
 }
 
-const {
-  title = "amsryq.dev",
-  description = "Amsyar Rasyiq",
-} = Astro.props;
+const { title, description, article, noindex = false } = Astro.props;
+const home = Astro.site!.href;
+const canonical = new URL(Astro.url.pathname, home).href;
+const image = new URL("/og.png", home).href;
+const imageAlt = "amsryq. — Aspiring developer & tech enthusiast over forested hills";
+const author = {
+  "@type": "Person",
+  "@id": home + "#person",
+  name: profile.displayName,
+  alternateName: "amsryq",
+  url: home,
+  sameAs: profile.socials.map(({ url }) => url),
+};
+const website = {
+  "@type": "WebSite",
+  "@id": home + "#website",
+  name: "amsryq.",
+  url: home,
+  author,
+};
+const page = {
+  url: canonical,
+  description,
+  inLanguage: "en",
+  isPartOf: website,
+  ...(article ? {
+    "@type": "BlogPosting",
+    headline: article.title,
+    datePublished: article.date.toISOString(),
+    author: { "@id": author["@id"] },
+    mainEntityOfPage: canonical,
+  } : canonical === home ? {
+    "@type": "ProfilePage",
+    name: title,
+    mainEntity: { "@id": author["@id"] },
+  } : {
+    "@type": "Blog",
+    name: title,
+  }),
+};
 ---
 
 <!doctype html>
@@ -19,6 +59,15 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <meta name="author" content={profile.displayName} />
+    <meta name="robots" content={noindex ? "noindex" : "max-image-preview:large"} />
+    <link rel="canonical" href={canonical} />
+    {!noindex && (
+      <script type="application/ld+json" set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        ...page,
+      }).replaceAll("<", "\\u003c")} />
+    )}
     <meta name="theme-color" content="#18241f" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#e3f0e9" media="(prefers-color-scheme: light)" />
     <title>{title}</title>
@@ -28,19 +77,25 @@ const {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <meta property="og:site_name" content="amsryq." />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={article ? "article" : "website"} />
+    {article && <meta property="article:published_time" content={article.date.toISOString()} />}
+    {article && <meta property="article:author" content={home} />}
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={`https://amsryq.dev${Astro.url.pathname}`} />
-    <meta property="og:image" content="https://amsryq.dev/og.png" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:site" content="@amsryq" />
+    <meta name="twitter:creator" content="@amsryq" />
+    <meta name="twitter:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="https://amsryq.dev/og.png" />
+    <meta name="twitter:image" content={image} />
     <link rel="preload" href="/fonts/dm-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body class="site-body">

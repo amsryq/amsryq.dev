@@ -15,6 +15,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 
 const formattedDate = post.data.date.toLocaleDateString("en-US", {
+  timeZone: "UTC",
   month: "short",
   day: "numeric",
   year: "numeric",
@@ -22,18 +23,22 @@ const formattedDate = post.data.date.toLocaleDateString("en-US", {
 const readTime = getReadingTime(post.body);
 ---
 
-<Layout title={`${post.data.title} — amsryq.`} description={post.data.description ?? post.data.title}>
+<Layout
+  title={`${post.data.title} — Amsyar Rasyiq`}
+  description={post.data.description}
+  article={post.data}
+>
   <div class="simple-blog-page">
     <div class="simple-blog-wrap">
       <header class="simple-blog-top">
         <a href="/" class="simple-brand-logo" aria-label="amsryq home">
           a<span class="simple-brand-dot">.</span>
         </a>
-        <a href="/blog" class="simple-header-title">blogs</a>
+        <a href="/blog/" class="simple-header-title">blogs</a>
       </header>
 
-      <main class="simple-article-view">
-        <a href="/blog" class="simple-article-back">
+      <div class="simple-article-view">
+        <a href="/blog/" class="simple-article-back">
           <span aria-hidden="true">←</span> back to blogs
         </a>
 
@@ -52,7 +57,7 @@ const readTime = getReadingTime(post.body);
             <Content />
           </div>
         </article>
-      </main>
+      </div>
     </div>
   </div>
 </Layout>

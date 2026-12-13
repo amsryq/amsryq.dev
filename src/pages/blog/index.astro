@@ -8,7 +8,11 @@ const posts = (await getCollection("blog")).sort(
 );
 ---
 
-<Layout title="blogs — amsryq." description="Blog posts by Amsyar Rasyiq.">
+<Layout
+  title="Blog — Amsyar Rasyiq (amsryq)"
+  description="Notes by Amsyar Rasyiq on web development, modding, reverse engineering and the projects he builds."
+  noindex={posts.length === 0}
+>
   <div class="simple-blog-page">
     <div class="simple-blog-wrap">
       <header class="simple-blog-top">
@@ -18,11 +22,12 @@ const posts = (await getCollection("blog")).sort(
         <h1 class="simple-header-title">blogs</h1>
       </header>
 
-      <main class="simple-post-feed" aria-label="Blog posts">
+      <div class="simple-post-feed" aria-label="Blog posts">
         {posts.length > 0 ? (
           posts.map((post) => {
             const { id: slug, data, body } = post;
             const formattedDate = data.date.toLocaleDateString("en-US", {
+              timeZone: "UTC",
               month: "short",
               day: "numeric",
               year: "numeric",
@@ -31,7 +36,7 @@ const posts = (await getCollection("blog")).sort(
 
             return (
               <article class="simple-post-entry">
-                <a href={`/blog/${slug}`} class="simple-post-card-link">
+                <a href={`/blog/${slug}/`} class="simple-post-card-link">
                   <h2 class="simple-post-heading">{data.title}</h2>
                   {data.description && <p class="simple-post-snippet">{data.description}</p>}
                   <p class="simple-post-info">
@@ -54,7 +59,7 @@ const posts = (await getCollection("blog")).sort(
             </a>
           </div>
         )}
-      </main>
+      </div>
     </div>
   </div>
 </Layout>
