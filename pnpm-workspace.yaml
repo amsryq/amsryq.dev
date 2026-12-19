@@ -1,4 +1,0 @@
-allowBuilds:
-  '@parcel/watcher': true
-  esbuild: false
-  workerd: true
