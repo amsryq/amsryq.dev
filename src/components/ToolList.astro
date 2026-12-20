@@ -1,0 +1,72 @@
+---
+import { siCloudflareworkers, siTanstack, siWxt } from "simple-icons";
+
+interface Props {
+  tools: readonly { name: string; icon: string; url: string }[];
+  compact?: boolean;
+}
+
+const { tools, compact = false } = Astro.props;
+const icons = new Map([
+  ["cloudflareworkers", siCloudflareworkers],
+  ["tanstack", siTanstack],
+  ["wxt", siWxt],
+]);
+---
+
+<ul class:list={["tools", { compact }]}>
+  {tools.map(({ name, icon, url }) => {
+    const brand = icons.get(icon);
+    return (
+      <li>
+        <a href={url}>
+          {brand ? (
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill={brand === siTanstack ? "currentColor" : `#${brand.hex}`}>
+              <path d={brand.path} />
+            </svg>
+          ) : (
+            <img src={`/tools/${icon}.svg`} width="20" height="20" alt="" />
+          )}
+          {name}
+        </a>
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    color: var(--ink-soft);
+    --icon-size: 20px;
+  }
+
+  .compact {
+    margin-top: 8px;
+    gap: 4px 16px;
+    color: var(--muted);
+    font-size: 14px;
+    --icon-size: 16px;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+  }
+
+  a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  img, svg {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    object-fit: contain;
+  }
+</style>

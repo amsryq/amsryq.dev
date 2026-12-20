@@ -1,7 +1,4 @@
 ---
-import SocialIcon from "./SocialIcon.astro";
-import { profile } from "../data/profile";
-
 const flightPath = "M6 119C50 62 143 91 130 49C119 16 53 76 124 86C165 92 199 59 218 36";
 ---
 
@@ -21,7 +18,7 @@ const flightPath = "M6 119C50 62 143 91 130 49C119 16 53 76 124 86C165 92 199 59
         <span class="dot"><span>.</span></span>
       </span>
       <svg class="flight" viewBox="0 0 260 135" fill="none" aria-hidden="true" style={`--flight-path: path('${flightPath}')`}>
-        <path id="trail" d={flightPath}
+        <path d={flightPath}
           stroke="currentColor" stroke-width="2.7" stroke-dasharray="6 8" stroke-linecap="round"/>
         <g class="plane">
           <g transform="rotate(15)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round">
@@ -32,20 +29,7 @@ const flightPath = "M6 119C50 62 143 91 130 49C119 16 53 76 124 86C165 92 199 59
         </g>
       </svg>
     </h1>
-    <p>Aspiring developer &amp; tech enthusiast</p>
-    <div class="quick-links">
-      {profile.socials.map(({ name, icon, url }) => (
-        <a href={url} target="_blank" rel="noopener" aria-label={name} title={name}>
-          <SocialIcon name={icon} size={icon === "siGithub" ? 23 : 20} />
-        </a>
-      ))}
-    </div>
   </div>
-  <a class="scroll-down" href="#about" aria-label="Scroll to About">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true">
-      <path d="M12 3v17m-7-7 7 7 7-7"/>
-    </svg>
-  </a>
 </section>
 
 <script>
@@ -169,120 +153,12 @@ const flightPath = "M6 119C50 62 143 91 130 49C119 16 53 76 124 86C165 92 199 59
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .dot > span {
-      display: block;
-      position: relative;
-      transform-origin: 50% 85%;
-      animation: land 850ms ease-in-out;
-
-      &::after {
-        content: "";
-        position: absolute;
-        left: 50%;
-        top: 84%;
-        width: .32em;
-        aspect-ratio: 1;
-        border: .018em solid currentColor;
-        border-radius: 50%;
-        opacity: 0;
-        animation: ripple 430ms 320ms ease-out;
-      }
-    }
-
-    .scroll-down:is(:hover, :focus-visible) svg {
-      animation: skip-down 500ms ease-in-out;
-    }
-
-    .plane { animation: loop 10s ease-in-out -6.5s infinite; }
-    .rays { animation: pop 10s ease-in-out -6.5s infinite; }
-    #trail { animation: dash 10s linear -6.5s infinite; }
+    .plane { animation: arrive 1s ease-out; }
   }
 
-  @keyframes land {
-    0% { transform: translateY(-.62em) scale(.65); opacity: 0; }
-    18% { opacity: 1; }
-    38% { transform: scale(1.3, .68); }
-    58% { transform: translateY(-.19em) scale(.92, 1.1); }
-    75% { transform: scale(1.12, .87); }
-    88% { transform: translateY(-.045em); }
-    100% { transform: none; }
-  }
-
-  @keyframes ripple {
-    from { transform: translate(-50%, -50%) scale(.5); opacity: .85; }
-    to { transform: translate(-50%, -50%) scale(1.8); opacity: 0; }
-  }
-
-  @keyframes skip-down {
-    40% { transform: translateY(7px); opacity: 0; }
-    41% { transform: translateY(-7px); opacity: 0; }
-    80% { transform: translateY(2px); opacity: 1; }
-  }
-
-  @keyframes loop {
-    0%, 56%, 100% { offset-distance: 100%; opacity: 1; }
-    63% { offset-distance: 100%; opacity: 0; }
-    64% { offset-distance: 0%; opacity: 0; }
-    69% { opacity: 1; }
-    96% { offset-distance: 100%; }
-  }
-
-  @keyframes dash {
-    0%, 64% { stroke-dashoffset: 0; }
-    96%, 100% { stroke-dashoffset: -56; }
-  }
-
-  @keyframes pop {
-    0%, 91%, 100% { transform: scale(1); }
-    94% { transform: scale(.8); }
-    97% { transform: scale(1.16); }
-  }
-
-  p {
-    font-size: clamp(18px, 1.6vw, 24px);
-    letter-spacing: -.035em;
-    font-weight: 500;
-    margin: 26px 0 25px;
-    color: var(--ink-soft);
-  }
-
-  .quick-links {
-    display: flex;
-    justify-content: center;
-    gap: 13px;
-
-    a {
-      display: grid;
-      place-items: center;
-      width: 48px;
-      height: 48px;
-      background: color-mix(in srgb, var(--paper-strong) 68%, transparent);
-      border: 1px solid var(--line);
-      box-shadow: 0 2px 5px #223c3210;
-      border-radius: 50%;
-      transition: transform 180ms, background 180ms, color 180ms;
-
-      &:hover, &:focus-visible {
-        transform: translateY(-4px);
-        background: var(--ink);
-        color: var(--paper);
-      }
-    }
-  }
-
-  .scroll-down {
-    position: absolute;
-    bottom: 6%;
-    left: 50%;
-    translate: -50% 0;
-    display: grid;
-    place-items: center;
-    height: 46px;
-    width: 46px;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--paper-strong) 56%, transparent);
-    transition: background 180ms;
-    &:hover { background: var(--paper-strong); }
+  @keyframes arrive {
+    from { offset-distance: 0%; }
+    to { offset-distance: 100%; }
   }
 
   @media (min-width: 761px) and (max-height: 870px) {
@@ -297,9 +173,6 @@ const flightPath = "M6 119C50 62 143 91 130 49C119 16 53 76 124 86C165 92 199 59
     }
     h1 { font-size: min(19.5vw, 115px); }
     .flight { right: -12%; bottom: 82%; width: 45%; }
-    p { font-size: clamp(16px, 4.6vw, 21px); margin: 22px 0; }
-    .quick-links { gap: 10px; }
-    .quick-links a { width: 44px; height: 44px; }
   }
 
   @media (min-width: 500px) and (max-width: 760px) {
@@ -307,7 +180,6 @@ const flightPath = "M6 119C50 62 143 91 130 49C119 16 53 76 124 86C165 92 199 59
   }
 
   @media (prefers-color-scheme: dark) {
-    p { color: var(--ink); }
     .hero {
       background: #183b37;
       &::before {

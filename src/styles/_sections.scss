@@ -1,228 +1,103 @@
-@use "mixins" as *;
-
-.section {
-  padding-block: clamp(54px, 5.5vw, 88px);
-}
+.section { padding-block: 40px; }
+#about { padding-top: 64px; }
 
 .split {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(48px, 7vw, 112px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 80px;
   align-items: start;
-
-  @media (max-width: 840px) {
-    grid-template-columns: 1fr;
-    gap: 36px;
-  }
 }
 
 .section-title {
-  display: flex;
-  align-items: center;
-  gap: 12px;
   margin: 0 0 24px;
-  font-size: clamp(1.55rem, 2.25vw, 2.05rem);
-  font-weight: 720;
-  letter-spacing: -.032em;
-  line-height: 1.14;
-
-  svg {
-    flex: none;
-    width: .94em;
-    height: .94em;
-    fill: none;
-    stroke: var(--accent-deep);
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  line-height: 1.2;
 }
 
-.bio, #contact {
-  p {
-    font-size: 17px;
-    line-height: 1.72;
-    color: var(--ink-soft);
-    max-width: 60ch;
-  }
-  p + p { margin-top: 14px; }
-  strong { color: var(--ink); font-weight: 680; }
-}
-
-.tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-
-  a {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    background: var(--paper-strong);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    height: 46px;
-    padding-inline: 15px;
-    font-size: 15px;
-    font-weight: 550;
-    transition: background 180ms, border-color 180ms;
-    &:hover {
-      background: var(--paper-tint);
-      border-color: var(--accent);
-    }
-  }
-  img { object-fit: contain; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .quick-links a:is(:hover, :focus-visible) svg,
-  .tools a:is(:hover, :focus-visible) img,
-  .social-list a:is(:hover, :focus-visible) svg:first-child {
-    animation: icon-hop 480ms ease-out;
-    transform-origin: center bottom;
-  }
-}
-
-@keyframes icon-hop {
-  15% { transform: scale(1.12, .86); }
-  45% { transform: translateY(-5px) rotate(-12deg); }
-  72% { transform: rotate(6deg) scale(1.06, .94); }
-  88% { transform: rotate(-3deg); }
-}
-
-.education {
-  border-top: 1px solid var(--line);
-  .section-title { margin: 0; }
+.bio p, .timeline p {
+  line-height: 1.65;
+  color: var(--ink-soft);
 }
 
 .timeline {
-  li {
-    position: relative;
-    padding: 0 0 36px 60px;
+  li { position: relative; padding-left: 60px; }
+  li:not(:last-child) {
+    padding-bottom: 32px;
 
-    &:not(:last-child)::before {
+    &::before {
       content: "";
       position: absolute;
-      inset: 52px auto 8px 22px;
-      border-left: 1px solid var(--line);
+      inset: 52px auto 8px 21px;
+      border-left: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
     }
-    &:nth-last-child(2)::before { border-left: 2px dashed var(--line); }
   }
 
-  img, svg {
-    position: absolute;
-    inset: 0 auto auto 0;
-    object-fit: contain;
-  }
+  li:has(+ .future)::before { border-left-style: dashed; }
 
   .future {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding-bottom: 0;
-    color: var(--accent-deep);
+    color: var(--muted);
 
-    svg {
-      padding: 9px;
-      border: 1px dashed currentColor;
+    &::before {
+      content: "";
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      translate: 0 -50%;
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--accent);
       border-radius: 50%;
-      background: var(--paper-tint);
     }
   }
 
-  .organization {
-    color: var(--ink-soft);
-    font-weight: 600;
-    margin: 2px 0 8px;
-  }
-
-  p {
-    color: var(--muted);
-    margin-top: 4px;
-  }
-}
-
-.timeline h3 {
-  font-size: 19px;
-  font-weight: 650;
-  letter-spacing: -.02em;
+  h3 { font-size: 18px; font-weight: 650; letter-spacing: -.02em; }
+  img { position: absolute; inset: 0 auto auto 0; object-fit: contain; }
+  .organization { margin-bottom: 8px; color: var(--muted); font-size: 14px; }
 }
 
 .milestone {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   flex-wrap: wrap;
-  gap: 6px 14px;
+  gap: 4px 16px;
   justify-content: space-between;
 
-  span {
-    color: var(--accent-deep);
-    font-weight: 550;
-    font-size: 14px;
-  }
+  span { color: var(--muted); font-size: 14px; }
+}
+
+.connect, .social-list {
+  display: flex;
+  align-items: center;
 }
 
 .connect {
-  background: linear-gradient(110deg, var(--paper-tint), var(--paper) 115%);
-}
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
 
-#contact {
-  h2 {
-    font-size: clamp(2.75rem, 5vw, 4.5rem);
-    line-height: 1.05;
-    letter-spacing: -.035em;
-    font-weight: 770;
-    margin-bottom: 18px;
-    span { color: var(--accent); }
-  }
-  p { max-width: 40ch; }
+  a:hover { color: var(--accent-deep); }
 }
 
 .email {
-  margin-top: 26px;
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-  padding: 13px 22px;
-  background: var(--ink);
-  color: var(--paper);
-  border-radius: 28px;
-  font-weight: 600;
-  transition: background 180ms;
-
-  &:hover { background: var(--accent-deep); }
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -.03em;
+  text-decoration: underline 1px;
+  text-underline-offset: 6px;
 }
 
-.social-list {
-  a {
-    display: flex;
-    gap: 14px;
-    align-items: center;
-    font-weight: 610;
-    border-top: 1px solid var(--line);
-    padding: 14px 0;
-
-    span {
-      margin-left: auto;
-      color: var(--muted);
-      font-weight: 450;
-      font-size: 14px;
-    }
-
-    svg:last-child { transition: transform 180ms; }
-    &:hover, &:focus-visible {
-      color: var(--accent-deep);
-      svg:last-child { transform: translate(2px, -2px); }
-    }
-  }
+.social-list a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
 }
 
-@include respond-to("sm") {
-  .section { padding-block: 42px; }
-  .section-title { margin-bottom: 18px; }
-  .bio p, #contact p { font-size: 16px; }
-  .tools {
-    gap: 8px;
-    a { font-size: 14px; padding-inline: 12px; }
-  }
+@media (max-width: 840px) {
+  .section { padding-block: 24px; }
+  #about { padding-top: 40px; }
+  .split { grid-template-columns: 1fr; gap: 48px; }
+  .section-title { margin-bottom: 16px; }
 }

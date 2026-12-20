@@ -5,28 +5,15 @@
       <a href="#about">About</a>
       <a href="#projects">Work</a>
       <a href="#education">Education</a>
-      <a href="#socials">Socials</a>
-      <a href="/blog/">Blog
-        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3.5 12.5 12 4M4.5 4H12v7.5"/>
-        </svg>
-      </a>
+      <a href="/blog/">Blog</a>
     </nav>
-    <a class="contact-link" href="#contact" aria-label="Get in touch">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="17" height="17" aria-hidden="true">
-        <rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 6.5L21 6"/>
-      </svg>
-      <span>Get in touch</span>
-    </a>
+    <a class="contact-link" href="#contact">Contact</a>
   </div>
 </header>
 
 <script>
   const header = document.getElementById("portfolio-header")!;
-  const links = header.querySelectorAll<HTMLAnchorElement>("nav a[href^='#']");
-  const sections = Array.from(links, link => document.querySelector(link.hash)!);
   const heading = document.querySelector<HTMLElement>("#name")!;
-  const tagline = document.querySelector<HTMLElement>(".intro p")!;
   const logo = header.querySelector<HTMLElement>(".monogram")!;
   const middle = heading.querySelector<HTMLElement>(".middle")!;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -45,7 +32,6 @@
     header.classList.toggle("in-hero", !docked && !reducedMotion.matches);
     heading.classList.toggle("moving", moving);
     heading.classList.toggle("docked", docked);
-    tagline.style.opacity = reducedMotion.matches ? "" : String(clamp((1 - progress) * 3));
     if (!moving) {
       for (const property of ["--travel", "--collapse", "--fold", "--dot-x", "--decoration"]) {
         heading.style.removeProperty(property);
@@ -71,13 +57,6 @@
   function updateHeader() {
     header.classList.toggle("scrolled", window.scrollY > 12);
     updateWordmark();
-    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-    const current = atEnd ? sections.length - 1 :
-      sections.findLastIndex(section => section.getBoundingClientRect().top <= window.innerHeight * 0.3);
-    links.forEach((link, i) => {
-      if (current === i) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    });
   }
 
   window.addEventListener("scroll", updateHeader, { passive: true });
@@ -156,7 +135,7 @@
       font-weight: 580;
       min-height: 44px;
 
-      &:hover, &[aria-current] {
+      &:hover {
         text-decoration: underline 2px var(--accent);
         text-underline-offset: 6px;
       }
@@ -167,15 +146,10 @@
     justify-self: end;
     display: flex;
     align-items: center;
-    gap: 9px;
-    font-weight: 600;
-    font-size: 14px;
-    border-radius: 30px;
-    background: var(--ink);
-    color: var(--paper);
-    padding: 11px 20px;
-    transition: background 180ms;
-    &:hover { background: var(--accent-deep); }
+    min-height: 44px;
+    font-weight: 580;
+    font-size: 15px;
+    &:hover { text-decoration: underline; text-underline-offset: 6px; }
   }
 
   @media (max-width: 720px) {
@@ -186,9 +160,7 @@
     }
     .monogram { font-size: 34px; }
     nav { gap: clamp(8px, 2.6vw, 24px); }
-    nav a { font-size: clamp(12px, 3.4vw, 14px); }
-    nav svg, .contact-link span { display: none; }
-    .contact-link { padding: 10px; }
+    nav a, .contact-link { font-size: clamp(12px, 3.4vw, 14px); }
   }
 
   @media (max-width: 350px) {
